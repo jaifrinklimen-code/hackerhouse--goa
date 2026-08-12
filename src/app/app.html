@@ -1,0 +1,899 @@
+<div class="app">
+
+  <!-- =========================================================
+       LOGIN PAGE
+  ========================================================== -->
+
+  @if (!showBuilder) {
+
+    <main class="login-page">
+
+      <div class="login-pattern"></div>
+      <div class="login-sun"></div>
+
+      <header class="login-top">
+
+        <div class="brand">
+          <div class="brand-mark">HH</div>
+
+          <div>
+            <strong>HACKER HOUSE</strong>
+            <span>GOA · INDIA · 2026</span>
+          </div>
+        </div>
+
+        <div class="event-date">
+          28 — 31 OCT 2026
+        </div>
+
+      </header>
+
+
+      <section class="login-shell">
+
+        <div class="login-card">
+
+          <div class="login-card-top">
+            <span>HH GOA · BUILDER ACCESS</span>
+            <span>2026</span>
+          </div>
+
+          <div class="login-emblem">
+            HH
+          </div>
+
+          <div class="login-heading">
+
+            <small>BUILDER STUDIO</small>
+
+            <h1>
+              Welcome,
+              <em>builder.</em>
+            </h1>
+
+            <p>
+              Enter the HackerHouse Goa Builder Studio
+              and create your collectible identity card.
+            </p>
+
+          </div>
+
+
+          <label class="login-field">
+            <span>EMAIL</span>
+
+            <input
+              type="email"
+              [(ngModel)]="loginEmail"
+              placeholder="you@example.com"
+            />
+          </label>
+
+
+          <label class="login-field">
+            <span>PASSWORD</span>
+
+            <input
+              type="password"
+              [(ngModel)]="loginPassword"
+              placeholder="••••••••"
+            />
+          </label>
+
+
+          <div class="login-row">
+            <span>BUILDER ACCESS</span>
+            <span>HH-GOA / 2026</span>
+          </div>
+
+
+          <button
+            class="enter-button"
+            type="button"
+            (click)="login()"
+          >
+            ENTER BUILDER STUDIO
+            <b>↗</b>
+          </button>
+
+
+          <button
+            class="skip-login"
+            type="button"
+            (click)="enterWithoutLogin()"
+          >
+            Continue without account
+          </button>
+
+
+          <div class="login-bottom">
+            <span>#FrameInGoa</span>
+            <span>BUILD · SHIP · REPEAT</span>
+          </div>
+
+        </div>
+
+
+        <div class="culture-strip">
+          <span>GOA</span>
+          <i></i>
+          <span>INDIA</span>
+          <i></i>
+          <span>2026</span>
+        </div>
+
+      </section>
+
+
+      <footer class="login-footer">
+
+        <span>
+          ARABIAN SEA · MANDOVI · GOA
+        </span>
+
+        <span>
+          BUILT FOR BUILDERS
+        </span>
+
+      </footer>
+
+    </main>
+
+  }
+
+
+  <!-- =========================================================
+       BUILDER STUDIO
+  ========================================================== -->
+
+  @if (showBuilder) {
+
+    <div class="studio">
+
+      <!-- TOP BAR -->
+
+      <header class="topbar">
+
+        <div class="brand">
+
+          <div class="brand-mark">
+            HH
+          </div>
+
+          <div>
+            <strong>HACKER HOUSE</strong>
+            <span>GOA · INDIA · 2026</span>
+          </div>
+
+        </div>
+
+
+        <div class="topbar-center">
+          BUILDER ID STUDIO
+        </div>
+
+
+        <div class="topbar-right">
+          #FrameInGoa
+        </div>
+
+      </header>
+
+
+      <!-- MAIN -->
+
+      <main class="studio-main">
+
+        <!-- HERO -->
+
+        <section class="studio-intro">
+
+          <span class="eyebrow">
+            HH GOA 2026 · BUILDER EDITION
+          </span>
+
+          <h1>
+            Create your
+            <em>builder identity.</em>
+          </h1>
+
+          <p>
+            Turn your photo, craft and personality into a
+            collectible HackerHouse Goa Builder ID.
+          </p>
+
+        </section>
+
+
+        <!-- WORKSPACE -->
+
+        <section class="workspace">
+
+          <!-- =================================================
+               CONTROLS
+          ================================================== -->
+
+          <aside class="controls">
+
+            <div class="section-number">
+              01
+            </div>
+
+            <h2>
+              Your identity
+            </h2>
+
+            <p class="controls-description">
+              Add your details and create your Goa Builder ID.
+            </p>
+
+
+            <!-- NAME -->
+
+            <label class="field">
+
+              <span>
+                BUILDER NAME
+              </span>
+
+              <input
+                type="text"
+                [(ngModel)]="builderName"
+                placeholder="Your name"
+              />
+
+            </label>
+
+
+            <!-- BUILDER TYPE -->
+
+            <label class="field">
+
+              <span>
+                BUILDER TYPE
+              </span>
+
+              <select [(ngModel)]="role">
+
+                <option>AI Builder</option>
+                <option>Product Builder</option>
+                <option>Designer</option>
+                <option>Founder</option>
+                <option>Developer</option>
+                <option>Researcher</option>
+                <option>Open Source</option>
+                <option>Creative Technologist</option>
+
+              </select>
+
+            </label>
+
+
+            <!-- STACK -->
+
+            <label class="field">
+
+              <span>
+                TECH STACK
+              </span>
+
+              <input
+                type="text"
+                [(ngModel)]="stack"
+                placeholder="React · Python · AI"
+              />
+
+            </label>
+
+
+            <!-- VIBE -->
+
+            <label class="field">
+
+              <span>
+                BUILDER VIBE
+              </span>
+
+              <select [(ngModel)]="vibe">
+
+                <option>Ship Fast</option>
+                <option>Experiment</option>
+                <option>Build in Public</option>
+                <option>Solve Hard Problems</option>
+                <option>Create Something New</option>
+
+              </select>
+
+            </label>
+
+
+            <!-- =================================================
+                 PHOTO UPLOAD
+            ================================================== -->
+
+            <div class="photo-upload">
+
+              <input
+                #photoInput
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+                (change)="onPhotoSelected($event)"
+              />
+
+
+              <button
+                type="button"
+                class="photo-upload-button"
+                (click)="photoInput.click()"
+              >
+
+                @if (photoUrl) {
+
+                  <div class="photo-selected">
+
+                    <span class="photo-check">
+                      ✓
+                    </span>
+
+                    <span>
+                      CHANGE PHOTO
+                    </span>
+
+                  </div>
+
+                } @else {
+
+                  <div class="photo-empty">
+
+                    <div class="photo-camera">
+                      +
+                    </div>
+
+                    <div class="photo-copy">
+
+                      <strong>
+                        ADD YOUR PHOTO
+                      </strong>
+
+                      <small>
+                        JPG · PNG · WEBP
+                      </small>
+
+                    </div>
+
+                    <span class="photo-arrow">
+                      →
+                    </span>
+
+                  </div>
+
+                }
+
+              </button>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+
+            <button
+              class="primary-button"
+              type="button"
+              (click)="downloadCard()"
+            >
+              DOWNLOAD BUILDER ID
+              <b>↓</b>
+            </button>
+
+
+            <button
+              class="secondary-button"
+              type="button"
+              (click)="shareToX()"
+            >
+              SHARE ON X
+              <b>↗</b>
+            </button>
+
+
+            <button
+              class="reset-button"
+              type="button"
+              (click)="resetCard()"
+            >
+              RESET CARD
+            </button>
+
+
+            <div class="privacy-note">
+              NO SIGNUP · INSTANT PREVIEW · BUILT FOR GOA
+            </div>
+
+          </aside>
+
+
+          <!-- =================================================
+               PREVIEW
+          ================================================== -->
+
+          <section class="preview">
+
+            <div class="preview-label">
+
+              <span>
+                LIVE BUILDER ID
+              </span>
+
+              <span>
+                1080 × 1350 · COLLECTIBLE EDITION
+              </span>
+
+            </div>
+
+
+            <!-- =================================================
+                 THEME SELECTOR
+            ================================================== -->
+
+            <div class="theme-selector">
+
+              <button
+                type="button"
+                [class.active]="cardTheme === 'sunset'"
+                (click)="selectTheme('sunset')"
+              >
+                <i class="theme-dot sunset-dot"></i>
+                GOA SUNSET
+              </button>
+
+
+              <button
+                type="button"
+                [class.active]="cardTheme === 'sea'"
+                (click)="selectTheme('sea')"
+              >
+                <i class="theme-dot sea-dot"></i>
+                ARABIAN SEA
+              </button>
+
+
+              <button
+                type="button"
+                [class.active]="cardTheme === 'jungle'"
+                (click)="selectTheme('jungle')"
+              >
+                <i class="theme-dot jungle-dot"></i>
+                TROPICAL GOA
+              </button>
+
+
+              <button
+                type="button"
+                [class.active]="cardTheme === 'night'"
+                (click)="selectTheme('night')"
+              >
+                <i class="theme-dot night-dot"></i>
+                GOA NIGHT
+              </button>
+
+
+              <button
+                type="button"
+                [class.active]="cardTheme === 'heritage'"
+                (click)="selectTheme('heritage')"
+              >
+                <i class="theme-dot heritage-dot"></i>
+                HERITAGE
+              </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 ID CARD
+            ================================================== -->
+
+            <article
+              class="builder-card"
+
+              [class.theme-sunset]="cardTheme === 'sunset'"
+              [class.theme-sea]="cardTheme === 'sea'"
+              [class.theme-jungle]="cardTheme === 'jungle'"
+              [class.theme-night]="cardTheme === 'night'"
+              [class.theme-heritage]="cardTheme === 'heritage'"
+            >
+
+              <!-- BACKGROUND -->
+
+              <div class="card-grid"></div>
+
+              <div class="card-glow glow-one"></div>
+              <div class="card-glow glow-two"></div>
+
+              <div class="card-circle circle-one"></div>
+              <div class="card-circle circle-two"></div>
+
+
+              <!-- GOA DECORATION -->
+
+              <div class="goa-motif motif-one">
+                ✦
+              </div>
+
+              <div class="goa-motif motif-two">
+                ✦
+              </div>
+
+              <div class="goa-motif motif-three">
+                ✦
+              </div>
+
+
+              <!-- CARD HEADER -->
+
+              <header class="card-header">
+
+                <div class="card-brand">
+
+                  <div class="card-logo">
+                    HH
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      HACKER HOUSE
+                    </strong>
+
+                    <small>
+                      GOA · INDIA
+                    </small>
+
+                  </div>
+
+                </div>
+
+
+                <div class="card-year">
+
+                  <small>
+                    BUILDER ID
+                  </small>
+
+                  <strong>
+                    2026
+                  </strong>
+
+                </div>
+
+              </header>
+
+
+              <!-- BUILDER NUMBER -->
+
+              <div class="card-id-row">
+
+                <span>
+                  BUILDER NO.
+                </span>
+
+                <strong>
+                  {{ builderId }}
+                </strong>
+
+              </div>
+
+
+              <!-- PROFILE -->
+
+              <section class="builder-profile">
+
+                <!-- PHOTO -->
+
+                <div class="portrait-wrap">
+
+                  <div class="portrait-frame">
+
+                    @if (photoUrl) {
+
+                      <img
+                        [src]="photoUrl"
+                        alt="Builder photo"
+                      />
+
+                    } @else {
+
+                      <div class="portrait-placeholder">
+
+                        <div class="portrait-plus">
+                          +
+                        </div>
+
+                        <strong>
+                          ADD PHOTO
+                        </strong>
+
+                        <small>
+                          BUILDER PORTRAIT
+                        </small>
+
+                      </div>
+
+                    }
+
+                  </div>
+
+
+                  <div class="portrait-tag">
+                    BUILDER
+                  </div>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div class="builder-info">
+
+                  <span class="profile-kicker">
+                    BUILDER PROFILE
+                  </span>
+
+
+                  <h2>
+                    {{ builderName || 'YOUR NAME' }}
+                  </h2>
+
+
+                  <!-- IMPORTANT:
+                       No uppercase pipe here.
+                       This avoids the Angular NG8004 error.
+                  -->
+
+                  <div class="role">
+                    {{ role }}
+                  </div>
+
+
+                  <div class="builder-title">
+
+                    <span>
+                      BUILDER ARCHETYPE
+                    </span>
+
+                    <strong>
+                      {{ builderTitle }}
+                    </strong>
+
+                  </div>
+
+
+                  <div class="vibe-line">
+
+                    <span>
+                      VIBE
+                    </span>
+
+                    <strong>
+                      {{ vibe }}
+                    </strong>
+
+                  </div>
+
+                </div>
+
+              </section>
+
+
+              <!-- GOA WORD -->
+
+              <div class="card-word">
+                GOA
+              </div>
+
+
+              <!-- =================================================
+                   MAIN DATA
+              ================================================== -->
+
+              <section class="data-strip">
+
+                <div class="data-item">
+
+                  <span>
+                    TECH STACK
+                  </span>
+
+                  <strong>
+                    {{ stack || 'YOUR STACK' }}
+                  </strong>
+
+                </div>
+
+
+                <div class="data-item">
+
+                  <span>
+                    GOA MODE
+                  </span>
+
+                  <strong>
+                    {{ vibe }}
+                  </strong>
+
+                </div>
+
+
+                <div class="data-item">
+
+                  <span>
+                    BUILDER STATUS
+                  </span>
+
+                  <strong class="shipping">
+                    ● BUILDING
+                  </strong>
+
+                </div>
+
+              </section>
+
+
+              <!-- =================================================
+                   BUILDER INTELLIGENCE
+              ================================================== -->
+
+              <section class="builder-intel">
+
+                <div class="intel-block">
+
+                  <span>
+                    BUILDER CLASS
+                  </span>
+
+                  <strong>
+                    {{ builderTitle }}
+                  </strong>
+
+                </div>
+
+
+                <div class="intel-block">
+
+                  <span>
+                    BUILDER ID
+                  </span>
+
+                  <strong>
+                    {{ builderId }}
+                  </strong>
+
+                </div>
+
+
+                <div class="intel-block">
+
+                  <span>
+                    GOA SIGNAL
+                  </span>
+
+                  <strong>
+                    BUILD · SHIP · REPEAT
+                  </strong>
+
+                </div>
+
+              </section>
+
+
+              <!-- =================================================
+                   GOA CULTURE STRIP
+              ================================================== -->
+
+              <section class="goa-strip">
+
+                <div class="goa-symbol">
+                  ✦
+                </div>
+
+                <div>
+
+                  <span>
+                    GOA BUILDER EDITION · 2026
+                  </span>
+
+                  <strong>
+                    CODE · COMMUNITY · COAST
+                  </strong>
+
+                </div>
+
+                <div class="goa-stamp">
+
+                  GOA
+
+                  <small>
+                    INDIA
+                  </small>
+
+                </div>
+
+              </section>
+
+
+              <!-- =================================================
+                   CARD FOOTER
+              ================================================== -->
+
+              <footer class="card-footer">
+
+                <div>
+
+                  <span>
+                    HACKERHOUSE GOA
+                  </span>
+
+                  <strong>
+                    28 — 31 OCT 2026
+                  </strong>
+
+                </div>
+
+
+                <div class="card-hashtag">
+                  #FrameInGoa
+                </div>
+
+
+                <div class="qr-placeholder">
+
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+
+                </div>
+
+              </footer>
+
+
+              <!-- CORNERS -->
+
+              <div class="card-corner top-left"></div>
+              <div class="card-corner top-right"></div>
+              <div class="card-corner bottom-left"></div>
+              <div class="card-corner bottom-right"></div>
+
+            </article>
+
+          </section>
+
+        </section>
+
+      </main>
+
+
+      <!-- FOOTER -->
+
+      <footer class="studio-footer">
+
+        <span>
+          GOA · INDIA · 28—31 OCT 2026
+        </span>
+
+        <strong>
+          #FrameInGoa
+        </strong>
+
+        <span>
+          BUILDERS · CREATORS · SHIPPERS
+        </span>
+
+      </footer>
+
+    </div>
+
+  }
+
+</div>
