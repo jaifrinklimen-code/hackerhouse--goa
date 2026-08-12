@@ -1,25 +1,35 @@
 <div class="app">
 
-  <!-- =========================================================
-       LOGIN PAGE
-  ========================================================== -->
+  <!-- =====================================================
+       LOGIN / WELCOME
+       ===================================================== -->
 
   @if (!showBuilder) {
 
     <main class="login-page">
 
+      <div class="login-palm palm-one">☘</div>
+      <div class="login-palm palm-two">☘</div>
+      <div class="goa-sun"></div>
       <div class="login-pattern"></div>
-      <div class="login-sun"></div>
 
+      <!-- TOP BRAND -->
       <header class="login-top">
 
         <div class="brand">
-          <div class="brand-mark">HH</div>
+
+          <div class="brand-mark">
+            HH
+          </div>
 
           <div>
             <strong>HACKER HOUSE</strong>
-            <span>GOA · INDIA · 2026</span>
+
+            <span>
+              GOA · INDIA · 2026
+            </span>
           </div>
+
         </div>
 
         <div class="event-date">
@@ -29,6 +39,7 @@
       </header>
 
 
+      <!-- LOGIN CARD -->
       <section class="login-shell">
 
         <div class="login-card">
@@ -38,13 +49,17 @@
             <span>2026</span>
           </div>
 
+
           <div class="login-emblem">
             HH
           </div>
 
+
           <div class="login-heading">
 
-            <small>BUILDER STUDIO</small>
+            <small>
+              BUILDER STUDIO
+            </small>
 
             <h1>
               Welcome,
@@ -59,7 +74,9 @@
           </div>
 
 
+          <!-- EMAIL -->
           <label class="login-field">
+
             <span>EMAIL</span>
 
             <input
@@ -67,10 +84,13 @@
               [(ngModel)]="loginEmail"
               placeholder="you@example.com"
             />
+
           </label>
 
 
+          <!-- PASSWORD -->
           <label class="login-field">
+
             <span>PASSWORD</span>
 
             <input
@@ -78,12 +98,20 @@
               [(ngModel)]="loginPassword"
               placeholder="••••••••"
             />
+
           </label>
 
 
           <div class="login-row">
-            <span>BUILDER ACCESS</span>
-            <span>HH-GOA / 2026</span>
+
+            <span>
+              BUILDER ACCESS
+            </span>
+
+            <span>
+              HH-GOA / 2026
+            </span>
+
           </div>
 
 
@@ -107,19 +135,29 @@
 
 
           <div class="login-bottom">
-            <span>#FrameInGoa</span>
-            <span>BUILD · SHIP · REPEAT</span>
+
+            <span>
+              #FrameInGoa
+            </span>
+
+            <span>
+              BUILD · SHIP · REPEAT
+            </span>
+
           </div>
 
         </div>
 
 
+        <!-- SIDE CULTURE STRIP -->
         <div class="culture-strip">
+
           <span>GOA</span>
           <i></i>
           <span>INDIA</span>
           <i></i>
           <span>2026</span>
+
         </div>
 
       </section>
@@ -142,16 +180,15 @@
   }
 
 
-  <!-- =========================================================
+  <!-- =====================================================
        BUILDER STUDIO
-  ========================================================== -->
+       ===================================================== -->
 
-  @if (showBuilder) {
+  @else {
 
     <div class="studio">
 
       <!-- TOP BAR -->
-
       <header class="topbar">
 
         <div class="brand">
@@ -161,8 +198,15 @@
           </div>
 
           <div>
-            <strong>HACKER HOUSE</strong>
-            <span>GOA · INDIA · 2026</span>
+
+            <strong>
+              HACKER HOUSE
+            </strong>
+
+            <span>
+              GOA · INDIA · 2026
+            </span>
+
           </div>
 
         </div>
@@ -181,10 +225,7 @@
 
 
       <!-- MAIN -->
-
       <main class="studio-main">
-
-        <!-- HERO -->
 
         <section class="studio-intro">
 
@@ -198,20 +239,23 @@
           </h1>
 
           <p>
-            Turn your photo, craft and personality into a
-            collectible HackerHouse Goa Builder ID.
+            A collectible HackerHouse Goa Builder ID
+            made for the people who build, ship and experiment.
           </p>
 
         </section>
 
 
-        <!-- WORKSPACE -->
+        <!-- =================================================
+             WORKSPACE
+             ================================================= -->
 
         <section class="workspace">
 
+
           <!-- =================================================
-               CONTROLS
-          ================================================== -->
+               LEFT CONTROL PANEL
+               ================================================= -->
 
           <aside class="controls">
 
@@ -224,12 +268,11 @@
             </h2>
 
             <p class="controls-description">
-              Add your details and create your Goa Builder ID.
+              Add a few details. Your ID card updates instantly.
             </p>
 
 
-            <!-- NAME -->
-
+            <!-- BUILDER NAME -->
             <label class="field">
 
               <span>
@@ -246,7 +289,6 @@
 
 
             <!-- BUILDER TYPE -->
-
             <label class="field">
 
               <span>
@@ -270,7 +312,6 @@
 
 
             <!-- STACK -->
-
             <label class="field">
 
               <span>
@@ -287,7 +328,6 @@
 
 
             <!-- VIBE -->
-
             <label class="field">
 
               <span>
@@ -307,76 +347,44 @@
             </label>
 
 
-            <!-- =================================================
-                 PHOTO UPLOAD
-            ================================================== -->
+            <!-- PHOTO UPLOAD -->
+            <label class="upload-box">
 
-            <div class="photo-upload">
+              <div class="upload-icon">
+                +
+              </div>
+
+              <div class="upload-text">
+
+                <strong>
+                  @if (photoUrl) {
+                    CHANGE PHOTO
+                  } @else {
+                    ADD YOUR PHOTO
+                  }
+                </strong>
+
+                <small>
+                  JPG · PNG · WEBP
+                </small>
+
+              </div>
+
+              <span class="photo-arrow">
+                →
+              </span>
 
               <input
-                #photoInput
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
-                hidden
+                accept="image/*"
                 (change)="onPhotoSelected($event)"
+                hidden
               />
 
-
-              <button
-                type="button"
-                class="photo-upload-button"
-                (click)="photoInput.click()"
-              >
-
-                @if (photoUrl) {
-
-                  <div class="photo-selected">
-
-                    <span class="photo-check">
-                      ✓
-                    </span>
-
-                    <span>
-                      CHANGE PHOTO
-                    </span>
-
-                  </div>
-
-                } @else {
-
-                  <div class="photo-empty">
-
-                    <div class="photo-camera">
-                      +
-                    </div>
-
-                    <div class="photo-copy">
-
-                      <strong>
-                        ADD YOUR PHOTO
-                      </strong>
-
-                      <small>
-                        JPG · PNG · WEBP
-                      </small>
-
-                    </div>
-
-                    <span class="photo-arrow">
-                      →
-                    </span>
-
-                  </div>
-
-                }
-
-              </button>
-
-            </div>
+            </label>
 
 
-            <!-- ACTIONS -->
-
+            <!-- DOWNLOAD -->
             <button
               class="primary-button"
               type="button"
@@ -387,6 +395,7 @@
             </button>
 
 
+            <!-- SHARE -->
             <button
               class="secondary-button"
               type="button"
@@ -397,6 +406,7 @@
             </button>
 
 
+            <!-- RESET -->
             <button
               class="reset-button"
               type="button"
@@ -414,8 +424,8 @@
 
 
           <!-- =================================================
-               PREVIEW
-          ================================================== -->
+               RIGHT PREVIEW
+               ================================================= -->
 
           <section class="preview">
 
@@ -432,10 +442,7 @@
             </div>
 
 
-            <!-- =================================================
-                 THEME SELECTOR
-            ================================================== -->
-
+            <!-- THEME SELECTOR -->
             <div class="theme-selector">
 
               <button
@@ -491,12 +498,11 @@
 
 
             <!-- =================================================
-                 ID CARD
-            ================================================== -->
+                 BUILDER CARD
+                 ================================================= -->
 
             <article
               class="builder-card"
-
               [class.theme-sunset]="cardTheme === 'sunset'"
               [class.theme-sea]="cardTheme === 'sea'"
               [class.theme-jungle]="cardTheme === 'jungle'"
@@ -504,7 +510,7 @@
               [class.theme-heritage]="cardTheme === 'heritage'"
             >
 
-              <!-- BACKGROUND -->
+              <!-- DECORATIVE BACKGROUND -->
 
               <div class="card-grid"></div>
 
@@ -513,21 +519,6 @@
 
               <div class="card-circle circle-one"></div>
               <div class="card-circle circle-two"></div>
-
-
-              <!-- GOA DECORATION -->
-
-              <div class="goa-motif motif-one">
-                ✦
-              </div>
-
-              <div class="goa-motif motif-two">
-                ✦
-              </div>
-
-              <div class="goa-motif motif-three">
-                ✦
-              </div>
 
 
               <!-- CARD HEADER -->
@@ -589,6 +580,7 @@
 
               <section class="builder-profile">
 
+
                 <!-- PHOTO -->
 
                 <div class="portrait-wrap">
@@ -599,7 +591,7 @@
 
                       <img
                         [src]="photoUrl"
-                        alt="Builder photo"
+                        alt="Builder portrait"
                       />
 
                     } @else {
@@ -632,7 +624,7 @@
                 </div>
 
 
-                <!-- INFORMATION -->
+                <!-- BUILDER DETAILS -->
 
                 <div class="builder-info">
 
@@ -646,13 +638,8 @@
                   </h2>
 
 
-                  <!-- IMPORTANT:
-                       No uppercase pipe here.
-                       This avoids the Angular NG8004 error.
-                  -->
-
                   <div class="role">
-                    {{ role }}
+                    {{ role | uppercase }}
                   </div>
 
 
@@ -686,16 +673,14 @@
               </section>
 
 
-              <!-- GOA WORD -->
+              <!-- DECORATIVE WORD -->
 
               <div class="card-word">
-                GOA
+                BUILD.
               </div>
 
 
-              <!-- =================================================
-                   MAIN DATA
-              ================================================== -->
+              <!-- FIRST DATA ROW -->
 
               <section class="data-strip">
 
@@ -740,9 +725,7 @@
               </section>
 
 
-              <!-- =================================================
-                   BUILDER INTELLIGENCE
-              ================================================== -->
+              <!-- SECOND DATA ROW -->
 
               <section class="builder-intel">
 
@@ -787,9 +770,7 @@
               </section>
 
 
-              <!-- =================================================
-                   GOA CULTURE STRIP
-              ================================================== -->
+              <!-- GOA EDITION STRIP -->
 
               <section class="goa-strip">
 
@@ -811,7 +792,9 @@
 
                 <div class="goa-stamp">
 
-                  GOA
+                  <span>
+                    GOA
+                  </span>
 
                   <small>
                     INDIA
@@ -822,13 +805,11 @@
               </section>
 
 
-              <!-- =================================================
-                   CARD FOOTER
-              ================================================== -->
+              <!-- CARD BOTTOM -->
 
               <footer class="card-footer">
 
-                <div>
+                <div class="builder-number">
 
                   <span>
                     HACKERHOUSE GOA
@@ -841,17 +822,17 @@
                 </div>
 
 
-                <div class="card-hashtag">
+                <div class="hashtag">
                   #FrameInGoa
                 </div>
 
 
                 <div class="qr-placeholder">
 
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                  <span></span>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                  <div></div>
 
                 </div>
 
